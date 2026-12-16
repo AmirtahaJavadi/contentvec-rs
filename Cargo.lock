@@ -1005,6 +1005,7 @@ dependencies = [
  "burn-autodiff",
  "burn-core",
  "burn-cubecl",
+ "burn-flex",
  "burn-fusion",
  "burn-std",
 ]
@@ -1443,6 +1444,9 @@ name = "contentvec-rs"
 version = "0.1.0"
 dependencies = [
  "burn",
+ "safetensors 0.8.0",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

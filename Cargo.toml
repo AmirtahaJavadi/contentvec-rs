@@ -2,6 +2,22 @@
 name = "contentvec-rs"
 version = "0.1.0"
 edition = "2024"
+description = "Inference-only Rust port of ContentVec (fairseq/PyTorch) built on the Burn framework"
+license = "MIT"
+repository = "https://github.com/AmirtahaJavadi/contentvec-rs"
 
 [dependencies]
-burn = { version = "0.22.1", features = ["wgpu"] }
+burn = { version = "0.22.1", features = ["wgpu", "flex"] }
+safetensors = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# `burn` pulls in a very large dependency graph; skipping debug info and
+# incremental compilation keeps the linker and rustc well inside the memory
+# budget of modest machines (debug builds are only used for `cargo test`).
+[profile.dev]
+debug = false
+incremental = false
+
+[profile.release]
+opt-level = 3

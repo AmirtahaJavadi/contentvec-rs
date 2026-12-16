@@ -1,0 +1,75 @@
+{
+  "config": "config.json",
+  "checkpoint": "model.safetensors",
+  "spk": {
+    "file": "spk.f32",
+    "shape": [
+      2,
+      16
+    ]
+  },
+  "tolerance": 0.0001,
+  "cases": [
+    {
+      "name": "single",
+      "input": "single_input.f32",
+      "input_shape": [
+        1,
+        4000
+      ],
+      "spk_rows": [
+        0
+      ],
+      "lengths": null,
+      "layer": null,
+      "expected": "single_out.f32",
+      "expected_shape": [
+        1,
+        24,
+        48
+      ]
+    },
+    {
+      "name": "batch",
+      "input": "batch_input.f32",
+      "input_shape": [
+        2,
+        4000
+      ],
+      "spk_rows": [
+        0,
+        1
+      ],
+      "lengths": [
+        4000,
+        3000
+      ],
+      "layer": null,
+      "expected": "batch_out.f32",
+      "expected_shape": [
+        2,
+        24,
+        48
+      ]
+    },
+    {
+      "name": "layer",
+      "input": "layer_input.f32",
+      "input_shape": [
+        1,
+        4000
+      ],
+      "spk_rows": [
+        0
+      ],
+      "lengths": null,
+      "layer": 2,
+      "expected": "layer_out.f32",
+      "expected_shape": [
+        1,
+        24,
+        48
+      ]
+    }
+  ]
+}

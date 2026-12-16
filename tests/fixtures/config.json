@@ -1,0 +1,47 @@
+{
+  "conv_feature_layers": [
+    [
+      32,
+      10,
+      5
+    ],
+    [
+      32,
+      3,
+      2
+    ],
+    [
+      32,
+      3,
+      2
+    ],
+    [
+      32,
+      3,
+      2
+    ],
+    [
+      32,
+      2,
+      2
+    ],
+    [
+      32,
+      2,
+      2
+    ]
+  ],
+  "extractor_mode": "default",
+  "conv_bias": false,
+  "encoder_layers": 2,
+  "encoder_layers_1": 1,
+  "encoder_embed_dim": 48,
+  "encoder_ffn_embed_dim": 96,
+  "encoder_attention_heads": 4,
+  "activation_fn": "gelu",
+  "layer_norm_first": false,
+  "conv_pos": 8,
+  "conv_pos_groups": 4,
+  "sample_rate": 16000,
+  "speaker_embedding_dim": 16
+}
