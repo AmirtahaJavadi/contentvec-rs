@@ -124,11 +124,18 @@ Two layers of coverage:
    stack. Observed agreement is `max|Δ| ≈ 2e-6`, i.e. float32 noise.
 2. **Unit tests** cover the WAV decoder, the resampler, the `.npy` reader/writer
    and the frame-count arithmetic.
+3. **A converter round-trip** — since no released `.pt` ships with the repo,
+   `tools/check_converter.py` synthesises a fairseq-shaped checkpoint from the
+   fixtures (nested `cfg.model`/`cfg.task`, `conv_feature_layers` as a Python
+   list expression, plus pre-training tensors that must be dropped) and asserts
+   the conversion is lossless.
 
-Regenerate the fixtures (needs `torch` and `safetensors`):
+Regenerate the fixtures or re-check the converter (both need `torch` and
+`safetensors`):
 
 ```bash
 python tools/gen_fixtures.py
+python tools/check_converter.py
 ```
 
 ## Notes and caveats
